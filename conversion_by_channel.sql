@@ -23,7 +23,6 @@ user_deposits AS (
 ),
 
 -- 3. Ставки с разделением на real money и freebet
--- ИСПРАВЛЕНИЕ: используем potential_win для won ставок (т.к. actual_win = 0 в тестовых данных)
 user_bets AS (
     SELECT 
         user_id,
@@ -36,7 +35,7 @@ user_bets AS (
         -- Ставки фрибетами
         SUM(CASE WHEN is_freebet = TRUE THEN total_stake ELSE 0 END) AS freebet_stakes,
         
-        -- Выплаты (используем potential_win для won, т.к. actual_win = 0 в тестовых данных)
+        -- Выплаты
         SUM(CASE 
             WHEN status = 'won' THEN COALESCE(actual_win, potential_win)
             WHEN status = 'cashout' THEN COALESCE(actual_win, total_stake * 0.5)
@@ -74,7 +73,7 @@ users_with_real_bet AS (
     SELECT DISTINCT user_id
     FROM bet_slips
     WHERE status IN ('won', 'lost', 'cashout', 'cancelled', 'void')
-      AND is_freebet = FALSE  -- ← КРИТИЧНО: только реальные ставки
+      AND is_freebet = FALSE 
 ),
 
 -- 6. Пользователи со ставками (включая фрибеты)
