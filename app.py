@@ -111,7 +111,7 @@ def fmt_num(val: float | int | None, suffix: str = "") -> str:
 
 
 def main() -> None:
-    st.title("Леон — Acquisition Quality Dashboard")
+    st.title("Acquisition Quality Dashboard")
     st.caption(
         "Оценка качества рекламных каналов: конверсия и первый депозит, ценность игроков, "
         "зрелый Retention (D1–D14) и антифрод-сигналы."
